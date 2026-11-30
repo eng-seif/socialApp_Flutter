@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mysocialapp/screens/addPost.dart';
+import 'package:mysocialapp/screens/profile.dart';
 import 'package:mysocialapp/widgets/postCard.dart';
 import 'package:mysocialapp/widgets/storyState.dart';
 
@@ -63,6 +65,27 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 0,
+        onTap: (value) {
+          switch (value) {
+            case 0:
+              break;
+            case 1:
+              break;
+            case 2:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => Addpost()),
+              );
+              break;
+            case 3:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => ProfilePage()),
+              );
+              break;
+          }
+        },
         type: BottomNavigationBarType.fixed,
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mysocialapp/models/stories.dart';
 import 'package:mysocialapp/screens/storydetails.dart';
 import 'package:mysocialapp/services/apiservices.dart';
+import 'package:mysocialapp/widgets/myStoryAdd.dart';
 
 class Storystate extends StatefulWidget {
   const Storystate({super.key});
@@ -32,9 +33,12 @@ class _StorystateState extends State<Storystate> {
           }
           return ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: stories.length,
+            itemCount: stories.length + 1,
             itemBuilder: (context, index) {
-              final story = stories[index];
+              if (index == 0) {
+                return Mystoryadd();
+              }
+              final story = stories[index - 1];
               return GestureDetector(
                 onTap: () {
                   Navigator.push(
