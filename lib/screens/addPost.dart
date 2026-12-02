@@ -1,8 +1,9 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mysocialapp/screens/explore.dart';
 import 'package:mysocialapp/screens/home.dart';
+import 'package:mysocialapp/screens/profile.dart';
 import 'package:mysocialapp/services/apiservices.dart';
 import 'package:mysocialapp/widgets/imagePicker.dart';
 
@@ -31,9 +32,9 @@ class _AddpostState extends State<Addpost> {
   void on_AddPost() async {
     final image = selectedFile;
     if (image == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please select an image")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Please select an image")));
       return;
     }
 
@@ -45,7 +46,7 @@ class _AddpostState extends State<Addpost> {
       postTags,
     );
     if (!mounted) return;
-    
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: succses ? Text("Post Added") : Text("failed to add"),
@@ -168,9 +169,7 @@ class _AddpostState extends State<Addpost> {
             Container(
               padding: EdgeInsets.all(8.0),
               alignment: Alignment.topLeft,
-              child: PickImage(
-                onPicked: (value) => selectedFile = value,
-              ),
+              child: PickImage(onPicked: (value) => selectedFile = value),
             ),
 
             Container(
@@ -229,10 +228,18 @@ class _AddpostState extends State<Addpost> {
               );
               break;
             case 1:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => ExplorePage()),
+              );
               break;
             case 2:
               break;
             case 3:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => ProfilePage()),
+              );
               break;
           }
         },

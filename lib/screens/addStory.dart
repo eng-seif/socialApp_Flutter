@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:mysocialapp/screens/home.dart';
 import 'package:mysocialapp/services/apiservices.dart';
 import 'package:mysocialapp/widgets/imagePicker.dart';
 
@@ -119,15 +118,6 @@ class _AddstoryState extends State<Addstory> {
               padding: EdgeInsets.all(8.0),
               alignment: Alignment.topLeft,
               child: PickImage(onPicked: (value) => selectedFile = value),
-            ),
-
-            Container(
-              padding: EdgeInsets.all(8.0),
-              alignment: Alignment.topLeft,
-              child: Text(
-                "Tags",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
             ),
 
             const SizedBox(height: 10),

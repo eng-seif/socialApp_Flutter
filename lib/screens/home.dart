@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mysocialapp/screens/addPost.dart';
+import 'package:mysocialapp/screens/explore.dart';
 import 'package:mysocialapp/screens/profile.dart';
 import 'package:mysocialapp/widgets/postCard.dart';
 import 'package:mysocialapp/widgets/storyState.dart';
@@ -71,6 +72,10 @@ class _HomePageState extends State<HomePage> {
             case 0:
               break;
             case 1:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => ExplorePage()),
+              );
               break;
             case 2:
               Navigator.pushReplacement(

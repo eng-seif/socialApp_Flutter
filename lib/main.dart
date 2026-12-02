@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mysocialapp/screens/home.dart';
-import 'package:mysocialapp/screens/login.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -16,3 +16,12 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+/** 
+ * 
+ * 
+ * 
+ * 3. http://localhost:5176/api/Explore/search
+ * 4. http://localhost:5176/api/posts/30/Comments/22/like
+
+*/

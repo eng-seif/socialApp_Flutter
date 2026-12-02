@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mysocialapp/models/post.dart';
+import 'package:mysocialapp/screens/comments.dart';
 import 'package:mysocialapp/services/apiservices.dart';
 
 class PostCard extends StatefulWidget {
@@ -10,6 +11,30 @@ class PostCard extends StatefulWidget {
 }
 
 class _PostCardState extends State<PostCard> {
+  final Map<int, bool> likedMap = {};
+  final Map<int, int> countMap = {};
+  final Map<int, bool> bookmarkMap = {};
+
+  Future<void> toggleLike(Post post) async {
+    final wasLiked = likedMap[post.id] ?? post.isLiked;
+    final liked = await Apiservices().toggleLike(post.id);
+    if (!mounted || liked == null) return;
+
+    setState(() {
+      var count = countMap[post.id] ?? post.likesCount;
+      if (liked != wasLiked) count += liked ? 1 : -1;
+      likedMap[post.id] = liked;
+      countMap[post.id] = count;
+    });
+  }
+
+  Future<void> toggleBookmark(Post post) async {
+    final bookmarked = await Apiservices().toggleBookmark(post.id);
+    if (!mounted || bookmarked == null) return;
+
+    setState(() => bookmarkMap[post.id] = bookmarked);
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<Post>>(
@@ -23,7 +48,9 @@ class _PostCardState extends State<PostCard> {
           itemCount: posts.length,
           itemBuilder: (context, index) {
             final i = posts[index];
-            bool isbooked = i.isBookmarked;
+            final isLiked = likedMap[i.id] ?? i.isLiked;
+            final isBooked = bookmarkMap[i.id] ?? i.isBookmarked;
+
             return Padding(
               padding: const EdgeInsets.all(8.0),
               child: Container(
@@ -105,15 +132,30 @@ class _PostCardState extends State<PostCard> {
                                 Row(
                                   spacing: 5,
                                   children: [
-                                    Icon(Icons.favorite_border),
-                                    Text((i.likesCount).toString()),
+                                    IconButton(
+                                      onPressed: () => toggleLike(i),
+                                      icon: isLiked
+                                          ? Icon(Icons.favorite)
+                                          : Icon(Icons.favorite_border),
+                                      color: isLiked ? Colors.red : null,
+                                    ),
+                                    Text("${countMap[i.id] ?? i.likesCount}"),
                                   ],
                                 ),
                                 SizedBox(width: 20),
                                 Row(
                                   spacing: 5,
                                   children: [
-                                    Icon(Icons.messenger_outline),
+                                    IconButton(
+                                      onPressed: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              CommentsPage(postid: i.id),
+                                        ),
+                                      ),
+                                      icon: Icon(Icons.messenger_outline),
+                                    ),
                                     Text((i.commentsCount).toString()),
                                   ],
                                 ),
@@ -123,13 +165,21 @@ class _PostCardState extends State<PostCard> {
                                   spacing: 5,
                                   children: [
                                     Icon(Icons.share_sharp),
-                                    Text((i.commentsCount).toString()),
+                                    Text("Share"),
                                   ],
                                 ),
                               ],
                             ),
 
-                           isbooked? Icon(Icons.bookmark) :Icon(Icons.bookmark_border_outlined) 
+                            IconButton(
+                              onPressed: () => toggleBookmark(i),
+                              icon: Icon(
+                                isBooked
+                                    ? Icons.bookmark
+                                    : Icons.bookmark_border,
+                                color: isBooked ? Colors.deepPurple : null,
+                              ),
+                            ),
                           ],
                         ),
                       ),

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 class Profile {
   final int id;

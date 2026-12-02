@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:mysocialapp/models/stories.dart';
@@ -55,7 +54,7 @@ class _StorydetailsState extends State<Storydetails> {
                   story.imageUrl,
                   fit: BoxFit.cover,
                   webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-                  errorBuilder: (_, __, ___) => const Icon(
+                  errorBuilder: (_, _, _) => const Icon(
                     Icons.broken_image,
                     color: Colors.white,
                     size: 60,
@@ -86,7 +85,7 @@ class _StorydetailsState extends State<Storydetails> {
                             fit: BoxFit.cover,
                             webHtmlElementStrategy:
                                 WebHtmlElementStrategy.fallback,
-                            errorBuilder: (_, __, ___) => const Icon(
+                            errorBuilder: (_, _, _) => const Icon(
                               Icons.person,
                               color: Colors.white,
                               size: 46,
